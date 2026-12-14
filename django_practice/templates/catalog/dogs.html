@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Породы собак — Library{% endblock %}
+{% block content %}
+<h1>Породы собак</h1>
+<p>Введите названия пород через запятую, используя список ниже.</p>
+<form method="get" class="card">
+  <label for="breeds">Породы собак</label>
+  <input id="breeds" name="breeds" value="{{ query }}" placeholder="african, chow, dingo" required>
+  <button type="submit">Показать фотографии</button>
+</form>
+{% for error in errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+{% if images %}
+<h2>Фотографии</h2>
+<div class="grid">
+{% for image in images %}
+  <figure class="card">
+    <img src="{{ image.url }}" alt="Собака породы {{ image.breed }}" loading="lazy">
+    <figcaption>{{ image.breed }}</figcaption>
+  </figure>
+{% endfor %}
+</div>
+{% endif %}
+<h2>Все породы ({{ breeds|length }})</h2>
+<ol class="breeds">
+  {% for breed in breeds %}<li>{{ breed }}</li>{% empty %}<li>Список пока недоступен.</li>{% endfor %}
+</ol>
+{% endblock %}

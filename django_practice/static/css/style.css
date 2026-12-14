@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #233347; background: #f4f6fa; }
+header { background: #233347; color: white; }
+nav, main, footer { max-width: 1000px; margin: auto; padding: 20px; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+nav a { color: white; }
+h1, h2 { line-height: 1.25; }
+.card { background: white; padding: 20px; margin: 16px 0; border: 1px solid #dce3ed; border-radius: 12px; }
+.available { color: #24633b; font-weight: bold; }
+.error { color: #a32121; }
+label { display: block; font-weight: bold; }
+input { width: 100%; padding: 10px; margin: 8px 0 12px; border: 1px solid #8a9aaf; border-radius: 6px; font: inherit; }
+button { background: #233347; color: white; padding: 10px 20px; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+figure { margin: 0 !important; }
+figure img { width: 100%; height: 210px; object-fit: cover; border-radius: 6px; }
+figcaption { font-weight: bold; }
+.breeds { columns: 3 170px; padding-left: 32px; }
+footer { color: #53647b; }

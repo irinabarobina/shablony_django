@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }} — Library{% endblock %}
+{% block content %}
+<h1>Информация о книге</h1>
+<article class="card">
+  <h2>{{ book.title }}</h2>
+  <p>Автор: {{ book.author }}</p>
+  <p>Год издания: {{ book.year }}</p>
+  <p>Жанр: {{ book.genre|lower }}</p>
+  <p>{{ book.description }}</p>
+  {% if book.available %}
+    <p class="available">Книга в наличии</p>
+  {% else %}
+    <p>Книга недоступна</p>
+  {% endif %}
+</article>
+{% endblock %}
