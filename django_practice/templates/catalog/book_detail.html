@@ -1,17 +1,20 @@
 {% extends 'base.html' %}
+{% load custom_filters %}
 {% block title %}{{ book.title }} — Library{% endblock %}
 {% block content %}
 <h1>Информация о книге</h1>
-<article class="card">
+<article class="card book-detail">
   <h2>{{ book.title }}</h2>
   <p>Автор: {{ book.author }}</p>
   <p>Год издания: {{ book.year }}</p>
   <p>Жанр: {{ book.genre|lower }}</p>
   <p>{{ book.description }}</p>
+  <p class="book-price">Цена: {{ book.price|format_currency }}</p>
   {% if book.available %}
     <p class="available">Книга в наличии</p>
   {% else %}
     <p>Книга недоступна</p>
   {% endif %}
 </article>
+<a class="book-link" href="{% url 'catalog:book_list' %}">Все книги</a>
 {% endblock %}

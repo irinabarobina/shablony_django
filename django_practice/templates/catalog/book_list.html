@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load custom_filters %}
+{% block title %}Список книг — Library{% endblock %}
+{% block content %}
+<h1>Список книг</h1>
+<p>Выберите книгу, чтобы посмотреть подробную информацию.</p>
+<div class="grid book-grid">
+  {% for book in books %}
+    <article class="card book-card">
+      <h2><a href="{% url 'catalog:book_by_id' book.id %}">{{ book.title }}</a></h2>
+      <p>{{ book.author }} · {{ book.year }}</p>
+      <p>{{ book.description|truncatechars:100 }}</p>
+      <p class="book-price">{{ book.price|format_currency }}</p>
+      {% if book.available %}
+        <p class="available">В наличии</p>
+      {% else %}
+        <p>Нет в наличии</p>
+      {% endif %}
+      <a class="book-link" href="{% url 'catalog:book_by_id' book.id %}">Подробнее</a>
+    </article>
+  {% empty %}
+    <p>В каталоге пока нет книг.</p>
+  {% endfor %}
+</div>
+{% endblock %}

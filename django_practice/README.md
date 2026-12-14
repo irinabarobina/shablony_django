@@ -1,6 +1,6 @@
-# Лекция 4.1 — Шаблоны Django
+# Лекции 4.1 и 4.2 — Шаблоны Django
 
-Решения всех пяти явно обозначенных заданий презентации (слайды 22, 37, 39–41).
+Решения семи заданий: лекция 4.1 (слайды 22, 37, 39–41), лекция 4.2 (слайды 6 и 9).
 
 | Задание | Файлы / адрес |
 | --- | --- |
@@ -9,6 +9,8 @@
 | Практика № 1 — PokéAPI | pokemon_api.py |
 | Практика № 2 — Dog API + Django | catalog/dog_api.py, catalog/views.py, templates/catalog/dogs.html, /dogs/ |
 | Практика № 3 — команда Pokémon | pokemon_team.py (использует pokemon_api.py) |
+| Задача № 4 — CSS и фильтр цены | static/css/style.css, catalog/templatetags/custom_filters.py, / |
+| Задача № 5 — наследование и список книг | templates/base.html, templates/catalog/book_list.html, /books/ |
 
 ## Запуск в PyCharm
 
@@ -20,7 +22,9 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Откройте http://127.0.0.1:8000/ (книга) и http://127.0.0.1:8000/dogs/ (породы). Введите `african, chow, dingo` и нажмите «Показать фотографии». Остановка сервера: Ctrl+C.
+Откройте http://127.0.0.1:8000/ (книга), http://127.0.0.1:8000/books/ (список книг) и http://127.0.0.1:8000/dogs/ (породы). Введите `african, chow, dingo` и нажмите «Показать фотографии». Остановка сервера: Ctrl+C.
+
+В списке книг нажмите «Подробнее» для перехода к отдельной книге. Цены учебные, выводятся через собственный фильтр `format_currency`. Шаблоны наследуют `base.html`, который подключает меню, подвал и CSS.
 
 ## Консольные программы
 
